@@ -363,3 +363,9 @@ h1 em, h3 em { font-style: italic; color: var(--accent); }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,var(--o1)), rgba(0,0,0,var(--o2)) 70%), linear-gradient(0deg, rgba(0,0,0,.35), transparent 40%); }
 [dir=rtl] .hero-shade { background: linear-gradient(270deg, rgba(0,0,0,var(--o1)), rgba(0,0,0,var(--o2)) 70%), linear-gradient(0deg, rgba(0,0,0,.35), transparent 40%); }
 .hero-image .hero-copy, .hero-video .hero-copy { z-index: 1; }
+
+/* Default banner: flat still tiles on black */
+.hero-flat { position: absolute; top: 16vh; bottom: 16vh; inset-inline-end: var(--pad); width: min(44vw, 640px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.hero-flat-tile { background: #222 center/cover no-repeat; border-radius: 2px; }
+.hero-flat-tile:nth-child(odd) { margin-top: 8vh; } .hero-flat-tile:nth-child(even) { margin-bottom: 8vh; }
+@media (max-width: 860px) { .hero-flat { top: 12vh; bottom: auto; height: 34vh; inset-inline: var(--pad); width: auto; opacity: .9; } }

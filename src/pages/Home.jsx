@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, fileUrl } from '../api';
 import { useSettings } from '../lib/settings';
@@ -8,7 +8,6 @@ import { tileDataUrl } from '../lib/textures';
 import TileCard from '../components/TileCard';
 import Reveal from '../components/Reveal';
 
-const Hero3D = lazy(() => import('../components/Hero3D'));
 
 const EFFECTS = [
   { effect: 'TRAVERTINE', color: 'BEIGE', text: 'fx_travertine' },
@@ -36,8 +35,10 @@ export default function Home() {
     <>
       <section className={`hero hero-${heroMode}`}>
         {heroMode === 'default' ? (
-          <div className="hero-canvas">
-            <Suspense fallback={null}><Hero3D products={featured.slice(0, 5)} rtl={isAr} /></Suspense>
+          <div className="hero-flat" aria-hidden="true">
+            {heroTiles(featured).map((p, i) => (
+              <span key={p.code + i} className="hero-flat-tile" style={{ backgroundImage: `url(${p.cover_image ? fileUrl(p.cover_image) : tileDataUrl(p, 500)})` }} />
+            ))}
           </div>
         ) : <HeroMedia s={s} mode={heroMode} />}
         <div className="hero-copy">
@@ -144,3 +145,12 @@ function HeroMedia({ s, mode }) {
     </div>
   );
 }
+
+/* Flat, still tiles for the default black banner (no 3D, no motion). */
+const HERO_SAMPLE = [
+  { code: 'h1', effect: 'TRAVERTINE', color: 'BEIGE', size: '60X120' },
+  { code: 'h2', effect: 'STONE', color: 'WHITE', size: '60X120' },
+  { code: 'h3', effect: 'WOOD', color: 'OAK', size: '20X120' },
+  { code: 'h4', effect: 'CONCRETE', color: 'SAND', size: '60X120' },
+];
+const heroTiles = (featured) => HERO_SAMPLE.map((s, i) => featured[i] || s);
