@@ -34,7 +34,7 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero-canvas">
-          <Suspense fallback={null}><Hero3D products={featured.slice(0, 10)} rtl={isAr} /></Suspense>
+          <Suspense fallback={null}><Hero3D products={featured.slice(0, 5)} rtl={isAr} /></Suspense>
         </div>
         <div className="hero-copy">
           <p className="eyebrow">{t('hero_eyebrow')}</p>
@@ -45,7 +45,6 @@ export default function Home() {
             <Link to="/contact" className="btn ghost">{t('visit_showroom')}</Link>
           </div>
         </div>
-        <div className="scroll-hint"><span /></div>
       </section>
 
       <section className="section">
