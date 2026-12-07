@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { tileDataUrl } from '../lib/textures';
 import { fileUrl } from '../api';
-import { finishLabel, label, parseSize } from '../lib/format';
+import { label, parseSize, sizeLabel } from '../lib/format';
 import { useLang } from '../lib/i18n';
 
 /** Product card with a CSS 3D tilt + light-glare that follows the pointer. */
@@ -29,7 +29,7 @@ export default function TileCard({ p }) {
       </div>
       <div className="tile-info">
         <h3><span dir="ltr">{label(p.model)}</span> <em>{label(p.color)}</em></h3>
-        <p>{finishLabel(p.finish)} · {t('ref')} {p.code}</p>
+        <p>{sizeLabel(p.size)} · {t('ref')} {p.code}</p>
       </div>
     </Link>
   );
