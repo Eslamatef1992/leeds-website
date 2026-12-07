@@ -37,7 +37,6 @@ export default function Home() {
           <Suspense fallback={null}><Hero3D products={featured.slice(0, 5)} rtl={isAr} /></Suspense>
         </div>
         <div className="hero-copy">
-          <p className="eyebrow">{t('hero_eyebrow')}</p>
           <h1>{pick(s, 'hero_title') || t('hero_title')}</h1>
           <p className="lead">{pick(s, 'hero_subtitle') || t('hero_sub')}</p>
           <div className="hero-actions">
