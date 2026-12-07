@@ -4,6 +4,7 @@ import { api } from '../api';
 import TileCard from '../components/TileCard';
 import FilterBar, { GROUPS } from '../components/FilterBar';
 import { useLang } from '../lib/i18n';
+import { label } from '../lib/format';
 
 export default function Products() {
   const { t } = useLang();
@@ -41,7 +42,7 @@ export default function Products() {
   });
   const clearGroup = (k) => update((p) => p.delete(k));
   const clear = () => { setSearch(''); setParams({}); };
-  const active = useMemo(() => GROUPS.flatMap(([k, , fmt]) => selected(k).map((v) => [k, v, fmt(v)])), [query, t]);
+  const active = useMemo(() => [...GROUPS, ['color_family', '', label]].flatMap(([k, , fmt]) => selected(k).map((v) => [k, v, fmt(v)])), [query, t]);
   const page = Number(params.get('page') || 1);
   const goPage = (n) => { const p = new URLSearchParams(params); p.set('page', n); setParams(p); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 

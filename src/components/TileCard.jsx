@@ -26,7 +26,6 @@ export default function TileCard({ p }) {
     <Link to={`/products/${p.slug}`} className="tile-card" ref={ref} onMouseMove={move} onMouseLeave={leave}>
       <div className="tile-stage">
         <div className="tile-face" style={{ backgroundImage: `url(${img})`, ...shape }}><span className="glare" /></div>
-        {p.effect && <span className="tile-badge">{label(p.effect)}</span>}
       </div>
       <div className="tile-info">
         <h3><span dir="ltr">{label(p.model)}</span> <em>{label(p.color)}</em></h3>
