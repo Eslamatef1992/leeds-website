@@ -82,6 +82,8 @@ export default function ProductDetail() {
 
           <table className="specs"><tbody>{specs.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}</tbody></table>
 
+          <Packaging p={p} />
+
           {p.downloads.length > 0 && (
             <div className="variant-block"><h4>{t('downloads')}</h4>
               <ul className="dl-list">{p.downloads.map((d) => (
@@ -113,5 +115,31 @@ export default function ProductDetail() {
         </section>
       )}
     </div>
+  );
+}
+
+const num = (v) => (v == null || v === '' ? '' : String(Number(v)));
+
+/** Collapsible packaging table (shown only when the product has packaging details). */
+function Packaging({ p }) {
+  const { t } = useLang();
+  const [open, setOpen] = useState(true);
+  const unit = p.pack_unit && (t(`unit_${p.pack_unit}`) !== `unit_${p.pack_unit}` ? t(`unit_${p.pack_unit}`) : p.pack_unit);
+  const rows = [
+    [t('pk_unit'), unit],
+    [t('pk_pieces'), num(p.box_pieces)],
+    [t('pk_m2'), num(p.box_m2) && `${num(p.box_m2)} ${t('m2')}`],
+    [t('pk_box_kg'), num(p.box_weight) && `${num(p.box_weight)} ${t('kg')}`],
+    [t('pk_pallet_boxes'), num(p.pallet_boxes)],
+    [t('pk_pallet_kg'), num(p.pallet_weight) && `${num(p.pallet_weight)} ${t('kg')}`],
+  ].filter(([, v]) => v);
+  if (!rows.length) return null;
+  return (
+    <section className={`pack-card ${open ? 'open' : ''}`}>
+      <button className="pack-head" onClick={() => setOpen(!open)} aria-expanded={open}>
+        <span>{t('packaging')}</span><i className="pack-toggle" aria-hidden="true" />
+      </button>
+      {open && <table className="specs pack-table"><tbody>{rows.map(([k, v]) => <tr key={k}><th>{k}</th><td dir="ltr">{v}</td></tr>)}</tbody></table>}
+    </section>
   );
 }

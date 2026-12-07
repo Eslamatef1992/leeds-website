@@ -13,6 +13,9 @@ const fromList = (v, type) => {
 
 const STR = {
   en: {
+    packaging: 'Packaging', pk_unit: 'Unit', pk_pieces: 'Pieces per box', pk_m2: 'Box coverage', pk_box_kg: 'Box weight',
+    pk_pallet_boxes: 'Boxes per pallet', pk_pallet_kg: 'Pallet weight', m2: 'm²', kg: 'kg',
+    unit_M2: 'm²', unit_PCS: 'Piece', unit_LM: 'Linear metre', unit_SET: 'Set',
     nav_collection: 'Collection', nav_downloads: 'Downloads', nav_about: 'About', nav_contact: 'Contact',
     hero_eyebrow: 'Leeds Ceramic · Kuwait', hero_title: 'Surfaces shaped by nature',
     hero_sub: 'Large-format porcelain in stone, travertine, concrete and wood effects.',
@@ -51,6 +54,9 @@ const STR = {
     powered: 'Powered by', page_not_found: 'Page not found', go_home: 'Go home', cm: 'cm', mm: 'mm', menu: 'Menu', arr: '→', search: 'Search',
   },
   ar: {
+    packaging: 'التعبئة والتغليف', pk_unit: 'الوحدة', pk_pieces: 'عدد القطع في الكرتونة', pk_m2: 'مساحة الكرتونة', pk_box_kg: 'وزن الكرتونة',
+    pk_pallet_boxes: 'عدد الكراتين في الطبلية', pk_pallet_kg: 'وزن الطبلية', m2: 'م²', kg: 'كغ',
+    unit_M2: 'م²', unit_PCS: 'قطعة', unit_LM: 'متر طولي', unit_SET: 'طقم',
     nav_collection: 'المجموعة', nav_downloads: 'التحميلات', nav_about: 'من نحن', nav_contact: 'تواصل معنا',
     hero_eyebrow: 'ليدز سيراميك · الكويت', hero_title: 'أسطح صاغتها الطبيعة',
     hero_sub: 'بورسلان بمقاسات كبيرة بتأثيرات الحجر والترافرتين والخرسانة والخشب.',
