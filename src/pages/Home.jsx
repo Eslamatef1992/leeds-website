@@ -45,6 +45,7 @@ export default function Home() {
             <Link to="/contact" className="btn ghost">{t('visit_showroom')}</Link>
           </div>
         </div>
+        <div className="scroll-hint"><span /></div>
       </section>
 
       <section className="section">
