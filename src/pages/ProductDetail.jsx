@@ -33,6 +33,8 @@ export default function ProductDetail() {
     [t('thickness'), p.thickness && `${p.thickness} ${t('mm')}`], [t('slip'), p.roughness], [t('faces'), p.faces],
   ].filter(([, v]) => v);
   const gallery = p.images.filter((i) => i.kind !== 'ambience');
+  // Photos uploaded for the 3D Tile / On the Floor buttons replace the interactive 3D views
+  const viewPhoto = view === 'slab' ? p.image_3d : view === 'floor' ? p.image_floor : null;
   const ambience = p.images.filter((i) => i.kind === 'ambience');
   const sizes = [...new Map([p, ...p.variants].map((v) => [v.size, v])).values()];
   const colours = [p, ...p.variants].filter((v) => v.size === p.size);
@@ -49,12 +51,14 @@ export default function ProductDetail() {
               (photo || p.cover_image)
                 ? <img className="viewer-photo" src={fileUrl(photo || p.cover_image)} alt={productName(p)} />
                 : <div className="viewer-static"><img src={tileDataUrl(p, 900)} alt={productName(p)} /></div>
+            ) : viewPhoto ? (
+              <img className="viewer-photo" src={fileUrl(viewPhoto)} alt={productName(p)} />
             ) : (
               <Suspense fallback={<div className="viewer-fallback" style={{ backgroundImage: `url(${tileDataUrl(p, 600)})` }} />}>
                 <TileViewer3D product={p} mode={view} key={view} />
               </Suspense>
             )}
-            {view !== 'image' && <p className="viewer-hint">{t('drag_hint')}</p>}
+            {view !== 'image' && !viewPhoto && <p className="viewer-hint">{t('drag_hint')}</p>}
           </div>
           <div className="viewer-tools">
             <button className={view === 'image' ? 'on' : ''} onClick={() => { setPhoto(null); setView('image'); }}>{t('v_image')}</button>

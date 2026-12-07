@@ -369,3 +369,6 @@ h1 em, h3 em { font-style: italic; color: var(--accent); }
 .hero-flat-tile { background: #222 center/cover no-repeat; border-radius: 2px; }
 .hero-flat-tile:nth-child(odd) { margin-top: 8vh; } .hero-flat-tile:nth-child(even) { margin-bottom: 8vh; }
 @media (max-width: 860px) { .hero-flat { top: 12vh; bottom: auto; height: 34vh; inset-inline: var(--pad); width: auto; opacity: .9; } }
+/* Cards with a real photo: the photo fills the card */
+.tile-face.photo { transform: none; box-shadow: none; border-radius: 0; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.tile-card:hover .tile-face.photo { transform: scale(1.04); box-shadow: none; }

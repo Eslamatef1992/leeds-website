@@ -21,11 +21,12 @@ export default function TileCard({ p }) {
   const img = p.cover_image ? fileUrl(p.cover_image) : tileDataUrl(p, 420);
   const [a, b] = parseSize(p.size);
   const r = Math.min(a, b) / Math.max(a, b);
-  const shape = { aspectRatio: `${r}`, ...(r > 0.7 ? { width: '66%' } : { height: '80%' }) };
+  // A real photo fills the whole card; a generated surface is drawn as a tile with its true proportions
+  const shape = p.cover_image ? { position: 'absolute', inset: 0 } : { aspectRatio: `${r}`, ...(r > 0.7 ? { width: '66%' } : { height: '80%' }) };
   return (
     <Link to={`/products/${p.slug}`} className="tile-card" ref={ref} onMouseMove={move} onMouseLeave={leave}>
       <div className="tile-stage">
-        <div className="tile-face" style={{ backgroundImage: `url(${img})`, ...shape }}><span className="glare" /></div>
+        <div className={`tile-face ${p.cover_image ? 'photo' : ''}`} style={{ backgroundImage: `url(${img})`, ...shape }}><span className="glare" /></div>
       </div>
       <div className="tile-info">
         <h3><span dir="ltr">{label(p.model)}</span> <em>{label(p.color)}</em></h3>
