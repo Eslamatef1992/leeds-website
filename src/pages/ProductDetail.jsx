@@ -14,11 +14,11 @@ export default function ProductDetail() {
   const { t, pick, lang } = useLang();
   const [p, setP] = useState(null);
   const [err, setErr] = useState('');
-  const [view, setView] = useState('slab');
+  const [view, setView] = useState('image'); // image (default) | slab | floor
   const [photo, setPhoto] = useState(null);
 
   useEffect(() => {
-    setP(null); setErr(''); setPhoto(null); setView('slab');
+    setP(null); setErr(''); setPhoto(null); setView('image');
     window.scrollTo(0, 0);
     api(`/products/${slug}`).then(setP).catch((e) => setErr(e.message));
   }, [slug]);
@@ -43,20 +43,28 @@ export default function ProductDetail() {
       <nav className="crumbs"><Link to="/">{t('home')}</Link> / <Link to="/products">{t('collection')}</Link> / <Link to={`/products?effect=${encodeURIComponent(p.effect)}`}>{label(p.effect)}</Link> / <span>{label(p.model)}</span></nav>
 
       <div className="product-top">
-        <div className="viewer">
-          {photo ? <img className="viewer-photo" src={fileUrl(photo)} alt="" /> : (
-            <Suspense fallback={<div className="viewer-fallback" style={{ backgroundImage: `url(${tileDataUrl(p, 600)})` }} />}>
-              <TileViewer3D product={p} mode={view} key={view} />
-            </Suspense>
-          )}
+        <div className="viewer-wrap">
+          <div className={`viewer view-${view}`}>
+            {view === 'image' ? (
+              (photo || p.cover_image)
+                ? <img className="viewer-photo" src={fileUrl(photo || p.cover_image)} alt={productName(p)} />
+                : <div className="viewer-static"><img src={tileDataUrl(p, 900)} alt={productName(p)} /></div>
+            ) : (
+              <Suspense fallback={<div className="viewer-fallback" style={{ backgroundImage: `url(${tileDataUrl(p, 600)})` }} />}>
+                <TileViewer3D product={p} mode={view} key={view} />
+              </Suspense>
+            )}
+            {view !== 'image' && <p className="viewer-hint">{t('drag_hint')}</p>}
+          </div>
           <div className="viewer-tools">
-            <button className={!photo && view === 'slab' ? 'on' : ''} onClick={() => { setPhoto(null); setView('slab'); }}>{t('tile_3d')}</button>
-            <button className={!photo && view === 'floor' ? 'on' : ''} onClick={() => { setPhoto(null); setView('floor'); }}>{t('on_floor')}</button>
-            {gallery.map((g) => (
-              <button key={g.id} className={`thumb ${photo === g.url ? 'on' : ''}`} onClick={() => setPhoto(g.url)} style={{ backgroundImage: `url(${fileUrl(g.url)})` }} aria-label="Photo" />
+            <button className={view === 'image' ? 'on' : ''} onClick={() => { setPhoto(null); setView('image'); }}>{t('v_image')}</button>
+            <button className={view === 'slab' ? 'on' : ''} onClick={() => setView('slab')}>{t('tile_3d')}</button>
+            <button className={view === 'floor' ? 'on' : ''} onClick={() => setView('floor')}>{t('on_floor')}</button>
+            {gallery.filter((g) => g.url !== p.cover_image).length > 0 && <span className="tools-sep" />}
+            {gallery.filter((g) => g.url !== p.cover_image).map((g) => (
+              <button key={g.id} className={`thumb ${view === 'image' && photo === g.url ? 'on' : ''}`} onClick={() => { setPhoto(g.url); setView('image'); }} style={{ backgroundImage: `url(${fileUrl(g.url)})` }} aria-label="Photo" />
             ))}
           </div>
-          {!photo && <p className="viewer-hint">{t('drag_hint')}</p>}
         </div>
 
         <div className="product-info">
