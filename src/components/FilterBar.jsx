@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../lib/i18n';
-import { finishLabel, label, parseSize, sizeLabel } from '../lib/format';
+import { cutLabel, finishLabel, label, parseSize, sizeLabel } from '../lib/format';
 import { colorHex } from '../lib/textures';
 
 export const GROUPS = [
-  ['effect', 'f_effect', label],
   ['size', 'f_size', sizeLabel],
+  ['model', 'f_model', label],
+  ['body_type', 'f_body', label],
+  ['effect', 'f_effect', label],
   ['color', 'f_color', label],
   ['finish', 'f_finish', finishLabel],
+  ['cut', 'f_cut', cutLabel],
   ['roughness', 'f_roughness', (v) => v],
-  ['model', 'f_model', label],
 ];
 
 function SizeIcon({ value }) {

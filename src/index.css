@@ -51,7 +51,7 @@ h1 em, h3 em { font-style: italic; color: var(--accent); }
 .hero { position: relative; height: 100vh; min-height: 640px; background: #e9e2d6; color: var(--ink); overflow: hidden; }
 .hero-canvas { position: absolute; inset: 0; }
 .hero-canvas canvas { touch-action: pan-y; }
-.hero-copy { position: absolute; inset-inline-start: var(--pad); bottom: 14vh; max-width: 640px; pointer-events: none; animation: rise 1.2s .2s both cubic-bezier(.2,.7,.2,1); }
+.hero-copy { position: absolute; inset-inline-start: var(--pad); bottom: 14vh; max-width: 640px; pointer-events: none; }
 .hero-copy .lead { color: #5f584e; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; pointer-events: auto; }
 .hero-actions.center { justify-content: center; }
