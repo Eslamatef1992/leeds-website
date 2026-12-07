@@ -1,0 +1,35 @@
+import { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { tileDataUrl } from '../lib/textures';
+import { fileUrl } from '../api';
+import { finishLabel, label, parseSize, sizeLabel } from '../lib/format';
+
+/** Product card with a CSS 3D tilt + light-glare that follows the pointer. */
+export default function TileCard({ p }) {
+  const ref = useRef();
+  const move = (e) => {
+    const r = ref.current.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    ref.current.style.setProperty('--rx', `${-y * 12}deg`);
+    ref.current.style.setProperty('--ry', `${x * 14}deg`);
+    ref.current.style.setProperty('--gx', `${(x + 0.5) * 100}%`);
+    ref.current.style.setProperty('--gy', `${(y + 0.5) * 100}%`);
+  };
+  const leave = () => { ref.current.style.setProperty('--rx', '0deg'); ref.current.style.setProperty('--ry', '0deg'); };
+  const img = p.cover_image ? fileUrl(p.cover_image) : tileDataUrl(p, 420);
+  const [a, b] = parseSize(p.size);
+  const r = Math.min(a, b) / Math.max(a, b);
+  const shape = { aspectRatio: `${r}`, ...(r > 0.7 ? { width: '66%' } : { height: '80%' }) };
+  return (
+    <Link to={`/products/${p.slug}`} className="tile-card" ref={ref} onMouseMove={move} onMouseLeave={leave}>
+      <div className="tile-stage">
+        <div className="tile-face" style={{ backgroundImage: `url(${img})`, ...shape }}><span className="glare" /></div>
+        <span className="tile-badge">{sizeLabel(p.size)}</span>
+      </div>
+      <div className="tile-info">
+        <h3>{label(p.model)} <em>{label(p.color)}</em></h3>
+        <p>{label(p.effect)} · {finishLabel(p.finish)} · Ref {p.code}</p>
+      </div>
+    </Link>
+  );
+}
