@@ -26,7 +26,7 @@ export function useTileTexture(p) {
 export const roughnessFor = (p) => (p.finish === 'PL' ? 0.12 : p.finish === 'LP' ? 0.35 : 0.78);
 
 /** A tile slab with real proportions. `scale` = world units per metre. */
-export default function Tile3D({ product, scale = 1.6, depth, ...props }) {
+export default function Tile3D({ product, scale = 1.6, depth, children, ...props }) {
   const map = useTileTexture(product);
   const [a, b] = parseSize(product.size);
   const w = (Math.min(a, b) / 100) * scale;
@@ -34,6 +34,7 @@ export default function Tile3D({ product, scale = 1.6, depth, ...props }) {
   const t = depth || Math.max(0.012, ((Number(product.thickness) || 9) / 1000) * scale * 2.2);
   const edge = useMemo(() => new THREE.Color(colorHex(product.color)).multiplyScalar(0.82), [product.color]);
   const r = roughnessFor(product);
+  const glossy = product.finish === 'PL' || product.finish === 'LP';
   return (
     <mesh castShadow receiveShadow {...props}>
       <boxGeometry args={[w, h, t]} />
@@ -41,8 +42,10 @@ export default function Tile3D({ product, scale = 1.6, depth, ...props }) {
       <meshStandardMaterial attach="material-1" color={edge} roughness={0.9} />
       <meshStandardMaterial attach="material-2" color={edge} roughness={0.9} />
       <meshStandardMaterial attach="material-3" color={edge} roughness={0.9} />
-      <meshStandardMaterial attach="material-4" map={map} roughness={r} metalness={0.02} envMapIntensity={1} />
+      <meshPhysicalMaterial attach="material-4" map={map} bumpMap={map} bumpScale={glossy ? 0.2 : 1.2} roughness={r} metalness={0.02}
+        clearcoat={glossy ? 1 : 0.15} clearcoatRoughness={glossy ? 0.05 : 0.6} envMapIntensity={glossy ? 1.4 : 0.9} />
       <meshStandardMaterial attach="material-5" color={edge} roughness={0.95} />
+      {children}
     </mesh>
   );
 }

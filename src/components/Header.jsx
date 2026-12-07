@@ -24,7 +24,7 @@ export default function Header() {
         <NavLink to="/products">{t('nav_collection')}</NavLink>
         <NavLink to="/downloads">{t('nav_downloads')}</NavLink>
         <NavLink to="/about">{t('nav_about')}</NavLink>
-        <NavLink to="/contact" className="nav-cta">{t('nav_contact')}</NavLink>
+        <NavLink to="/contact">{t('nav_contact')}</NavLink>
       </nav>
       <div className="header-end">
         <HeaderSearch />
