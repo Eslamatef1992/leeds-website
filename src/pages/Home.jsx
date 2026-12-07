@@ -7,7 +7,6 @@ import { label } from '../lib/format';
 import { tileDataUrl } from '../lib/textures';
 import TileCard from '../components/TileCard';
 import Reveal from '../components/Reveal';
-import SurfaceFinder from '../components/SurfaceFinder';
 
 const Hero3D = lazy(() => import('../components/Hero3D'));
 
@@ -54,7 +53,6 @@ export default function Home() {
           <p className="eyebrow">{t('by_effect')}</p>
           <h2>{t('find_surface')}</h2>
         </Reveal>
-        <Reveal><SurfaceFinder /></Reveal>
         <div className="effects">
           {EFFECTS.map((e, i) => (
             <Reveal key={e.effect} delay={i * 80}>

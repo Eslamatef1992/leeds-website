@@ -37,7 +37,7 @@ const STR = {
     name_ph: 'Your name *', phone_ph: 'Phone', email_ph: 'Email', subject_ph: 'Subject', msg_ph: 'How can we help? *', msg_tile_ph: 'Quantity (m²), project details…',
     send: 'Send enquiry', sending: 'Sending…', thanks: 'Thank you. Our team will get back to you shortly.',
     explore_f: 'Explore', visit: 'Visit', by_appt: 'Showroom visits by appointment.', book_visit: 'Book a visit', rights: 'All rights reserved.',
-    powered: 'Powered by', page_not_found: 'Page not found', go_home: 'Go home', cm: 'cm', mm: 'mm', menu: 'Menu', arr: '→',
+    powered: 'Powered by', page_not_found: 'Page not found', go_home: 'Go home', cm: 'cm', mm: 'mm', menu: 'Menu', arr: '→', search: 'Search',
   },
   ar: {
     nav_collection: 'المجموعة', nav_downloads: 'التحميلات', nav_about: 'من نحن', nav_contact: 'تواصل معنا',
@@ -75,7 +75,7 @@ const STR = {
     name_ph: 'الاسم *', phone_ph: 'الهاتف', email_ph: 'البريد الإلكتروني', subject_ph: 'الموضوع', msg_ph: 'كيف يمكننا مساعدتك؟ *', msg_tile_ph: 'الكمية (م²)، تفاصيل المشروع…',
     send: 'إرسال الاستفسار', sending: 'جارٍ الإرسال…', thanks: 'شكراً لك. سيتواصل معك فريقنا قريباً.',
     explore_f: 'استكشف', visit: 'زيارة', by_appt: 'زيارة صالة العرض بموعد مسبق.', book_visit: 'احجز زيارة', rights: 'جميع الحقوق محفوظة.',
-    powered: 'تطوير', page_not_found: 'الصفحة غير موجودة', go_home: 'الرئيسية', cm: 'سم', mm: 'مم', menu: 'القائمة', arr: '←',
+    powered: 'تطوير', page_not_found: 'الصفحة غير موجودة', go_home: 'الرئيسية', cm: 'سم', mm: 'مم', menu: 'القائمة', arr: '←', search: 'بحث',
   },
 };
 

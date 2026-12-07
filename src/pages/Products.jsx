@@ -53,12 +53,12 @@ export default function Products() {
       </header>
 
       <div className="filter-sticky">
-        <div className="filter-row">
-          <div className="searchbar">
+        <div className="searchbar big">
             <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" strokeWidth="2" d="m21 21-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"/></svg>
             <input placeholder={t('search_ph')} value={search} onChange={(e) => setSearch(e.target.value)} />
             {search && <button onClick={() => setSearch('')} aria-label="Clear">×</button>}
-          </div>
+        </div>
+        <div className="filter-row">
           <FilterBar filters={filters} selected={selected} onToggle={toggle} onClearGroup={clearGroup} />
           <select className="sort" value={params.get('sort') || ''} aria-label={t('sort')} onChange={(e) => update((p) => (e.target.value ? p.set('sort', e.target.value) : p.delete('sort')))}>
             <option value="">{t('recommended')}</option><option value="newest">{t('newest')}</option><option value="model">{t('name_az')}</option>
