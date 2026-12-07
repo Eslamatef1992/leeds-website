@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { tileDataUrl } from '../lib/textures';
 import { fileUrl } from '../api';
-import { finishLabel, label, parseSize, sizeLabel } from '../lib/format';
+import { finishLabel, label, parseSize } from '../lib/format';
 import { useLang } from '../lib/i18n';
 
 /** Product card with a CSS 3D tilt + light-glare that follows the pointer. */
@@ -26,11 +26,11 @@ export default function TileCard({ p }) {
     <Link to={`/products/${p.slug}`} className="tile-card" ref={ref} onMouseMove={move} onMouseLeave={leave}>
       <div className="tile-stage">
         <div className="tile-face" style={{ backgroundImage: `url(${img})`, ...shape }}><span className="glare" /></div>
-        <span className="tile-badge">{sizeLabel(p.size)}</span>
+        {p.effect && <span className="tile-badge">{label(p.effect)}</span>}
       </div>
       <div className="tile-info">
         <h3><span dir="ltr">{label(p.model)}</span> <em>{label(p.color)}</em></h3>
-        <p>{label(p.effect)} · {finishLabel(p.finish)} · {t('ref')} {p.code}</p>
+        <p>{finishLabel(p.finish)} · {t('ref')} {p.code}</p>
       </div>
     </Link>
   );

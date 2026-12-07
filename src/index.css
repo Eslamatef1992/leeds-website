@@ -292,7 +292,7 @@ h1 em, h3 em { font-style: italic; color: var(--accent); }
 [dir=rtl] .effect-copy span, [dir=rtl] .dl-info small, [dir=rtl] .dl-btn, [dir=rtl] .filters summary { letter-spacing: 0; text-transform: none; }
 [dir=rtl] .eyebrow { font-size: 13px; }
 [dir=rtl] .site-header nav { font-size: 15px; }
-[dir=rtl] .logo, [dir=rtl] .format-row, [dir=rtl] .tile-badge { font-family: 'Inter', sans-serif; }
+[dir=rtl] .logo, [dir=rtl] .format-row { font-family: 'Inter', sans-serif; }
 [dir=rtl] .site-header nav a.active:not(.nav-cta)::after { bottom: -8px; }
 [dir=rtl] .effect-card:hover { transform: rotateY(8deg) rotateX(4deg) translateZ(20px); }
 [dir=rtl] .dl-cover { transform-origin: right center; } [dir=rtl] .dl-card:hover .dl-cover { transform: rotateY(18deg); }
