@@ -1,4 +1,15 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { api } from '../api';
+import { CUSTOM_HEX } from './swatches';
+
+// Names managed by admins in the dropdown lists (value -> { en, ar }), per list and for any list.
+const ATTR = {};
+const ATTR_ANY = {};
+const fromList = (v, type) => {
+  const k = String(v || '').toUpperCase();
+  const hit = (type && ATTR[type]?.[k]) || ATTR_ANY[k];
+  return hit && (current === 'ar' ? hit.ar || hit.en : hit.en);
+};
 
 const STR = {
   en: {
@@ -101,6 +112,23 @@ export function LangProvider({ children }) {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }, [lang]);
+  const [attrsReady, setAttrsReady] = useState(0);
+  useEffect(() => {
+    api('/attributes').then((lists) => {
+      const hex = {};
+      for (const [type, rows] of Object.entries(lists || {})) {
+        ATTR[type] = {};
+        for (const r of rows) {
+          const k = String(r.value).toUpperCase();
+          ATTR[type][k] = { en: r.label_en, ar: r.label_ar };
+          if (!ATTR_ANY[k] && type !== 'model') ATTR_ANY[k] = ATTR[type][k];
+          if (r.hex) hex[k] = r.hex;
+        }
+      }
+      Object.assign(CUSTOM_HEX, hex);
+      setAttrsReady((n) => n + 1);
+    }).catch(() => {});
+  }, []);
   const value = useMemo(() => {
     const t = (k, vars) => {
       let s = STR[lang][k] ?? STR.en[k] ?? k;
@@ -109,14 +137,14 @@ export function LangProvider({ children }) {
     };
     // Pick the Arabic version of a settings/product field when available
     const pick = (obj, key) => (lang === 'ar' && obj?.[`${key}_ar`]) || obj?.[key] || '';
-    return { lang, setLang, t, pick, isAr: lang === 'ar' };
-  }, [lang]);
+    return { lang, setLang, t, pick, isAr: lang === 'ar', attrsReady };
+  }, [lang, attrsReady]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 export const useLang = () => useContext(Ctx);
 
 const title = (s) => String(s || '').toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-export const valueLabel = (v) => (current === 'ar' && VALUES_AR[String(v || '').toUpperCase()]) || title(v);
-export const finishText = (f) => (current === 'ar' ? VALUES_AR[f] : FINISH_EN[f]) || title(f);
-export const cutText = (c) => (current === 'ar' ? (VALUES_AR[c] || 'عادي') : ({ RECT: 'Rectified' }[c] || title(c) || 'Standard'));
-export const sizeText = (s) => (s ? `${s.toLowerCase().replace('x', ' × ')} ${current === 'ar' ? 'سم' : 'cm'}` : '');
+export const valueLabel = (v, type) => fromList(v, type) || (current === 'ar' && VALUES_AR[String(v || '').toUpperCase()]) || title(v);
+export const finishText = (f) => fromList(f, 'finish') || (current === 'ar' ? VALUES_AR[f] : FINISH_EN[f]) || title(f);
+export const cutText = (c) => fromList(c, 'cut') || (current === 'ar' ? (VALUES_AR[c] || 'عادي') : ({ RECT: 'Rectified' }[c] || title(c) || 'Standard'));
+export const sizeText = (s) => (s ? fromList(s, 'size') || `${s.toLowerCase().replace('x', ' × ')} ${current === 'ar' ? 'سم' : 'cm'}` : '');

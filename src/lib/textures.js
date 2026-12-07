@@ -1,6 +1,7 @@
 // Procedural surface textures for tiles that do not have a photo yet.
 // Each texture is generated on a canvas from the tile's effect + colour and cached.
 import { parseSize } from './format';
+import { CUSTOM_HEX } from './swatches';
 
 const COLORS = {
   IVORY: '#e8dfcb', MIEL: '#c79f68', BEIGE: '#d4c09f', SAND: '#cbb690', BLUE: '#6f8ba1', BONE: '#e2d9c6',
@@ -9,7 +10,7 @@ const COLORS = {
   ANTHRACITE: '#3d3d3f', CREAM: '#e9e0c9', BROWN: '#6e5038',
 };
 
-export const colorHex = (c) => COLORS[String(c || '').toUpperCase()] || '#cfc6b6';
+export const colorHex = (c) => CUSTOM_HEX[String(c || '').toUpperCase()] || COLORS[String(c || '').toUpperCase()] || '#cfc6b6';
 
 function rng(seed) {
   let s = 0;
@@ -148,7 +149,7 @@ const cache = new Map();
 
 /** Returns a canvas painted for this product (portrait orientation, long side vertical). */
 export function tileCanvas(p, maxSide = 768) {
-  const key = `${p.code}|${p.effect}|${p.color}|${p.size}|${maxSide}`;
+  const key = `${p.code}|${p.effect}|${p.color}|${colorHex(p.color)}|${p.size}|${maxSide}`;
   if (cache.has(key)) return cache.get(key);
   const [a, b] = parseSize(p.size);
   const ratio = Math.min(a, b) / Math.max(a, b);
@@ -165,7 +166,7 @@ export function tileCanvas(p, maxSide = 768) {
 
 const urlCache = new Map();
 export function tileDataUrl(p, maxSide = 512) {
-  const key = `${p.code}|${maxSide}`;
+  const key = `${p.code}|${colorHex(p.color)}|${maxSide}`;
   if (!urlCache.has(key)) urlCache.set(key, tileCanvas(p, maxSide).toDataURL('image/jpeg', 0.82));
   return urlCache.get(key);
 }
