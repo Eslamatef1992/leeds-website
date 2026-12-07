@@ -38,8 +38,8 @@ export default function Hero3D({ products = [], rtl = false }) {
   const items = SAMPLE.map((s, i) => products[i] || s);
   return (
     <Canvas frameloop="demand" shadows dpr={[1, 1.8]} camera={{ position: [0, 0, 6.2], fov: 38 }} gl={{ antialias: true }}>
-      <color attach="background" args={['#e9e2d6']} />
-      <fog attach="fog" args={['#e9e2d6', 9, 16]} />
+      <color attach="background" args={['#0b0b0c']} />
+      <fog attach="fog" args={['#0b0b0c', 7, 13]} />
       <ambientLight intensity={0.35} />
       <spotLight position={[4, 6, 6]} angle={0.4} penumbra={0.8} intensity={140} castShadow />
       <directionalLight position={[-5, 2, 3]} intensity={0.8} color="#ffe9cc" />
@@ -47,7 +47,7 @@ export default function Hero3D({ products = [], rtl = false }) {
         <group>
           <Composition items={items} rtl={rtl} />
         </group>
-        <ContactShadows position={[0, -2.4, 0]} opacity={0.35} scale={14} blur={2.6} far={4} />
+        <ContactShadows position={[0, -2.4, 0]} opacity={0.5} scale={14} blur={2.6} far={4} />
         <Environment resolution={256}>
           <Lightformer intensity={2} position={[0, 5, -9]} scale={[10, 10, 1]} />
           <Lightformer intensity={1.2} position={[-6, 1, 1]} rotation-y={Math.PI / 2} scale={[20, 2, 1]} />

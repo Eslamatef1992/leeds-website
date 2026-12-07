@@ -30,8 +30,6 @@ h1 em, h3 em { font-style: italic; color: var(--accent); }
 
 /* Header */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--pad); color: #fff; transition: background .35s, padding .35s, color .35s; }
-.site-header.over-hero { color: var(--ink); }
-.site-header.over-hero .nav-cta { border-color: rgba(17,17,18,.35); }
 .site-header.solid { background: rgba(11, 11, 12, .86); backdrop-filter: blur(14px); padding-top: 12px; padding-bottom: 12px; }
 .logo { display: flex; flex-direction: column; align-items: center; line-height: 1; }
 .logo span { font: 300 30px/1 var(--sans); letter-spacing: .01em; }
@@ -48,15 +46,15 @@ h1 em, h3 em { font-style: italic; color: var(--accent); }
 .open .burger i:first-child { transform: translateY(4.5px) rotate(45deg); } .open .burger i:last-child { transform: translateY(-4.5px) rotate(-45deg); }
 
 /* Hero */
-.hero { position: relative; height: 100vh; min-height: 640px; background: #e9e2d6; color: var(--ink); overflow: hidden; }
+.hero { position: relative; height: 100vh; min-height: 640px; background: var(--dark); color: #fff; overflow: hidden; }
 .hero-canvas { position: absolute; inset: 0; }
 .hero-canvas canvas { touch-action: pan-y; }
 .hero-copy { position: absolute; inset-inline-start: var(--pad); bottom: 14vh; max-width: 640px; pointer-events: none; }
-.hero-copy .lead { color: #5f584e; }
+.hero-copy .lead { color: rgba(255,255,255,.7); }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; pointer-events: auto; }
 .hero-actions.center { justify-content: center; }
-.hero .btn { background: var(--ink); color: #fff; border-color: var(--ink); }
-.hero .btn.ghost { background: transparent; color: var(--ink); border-color: rgba(17,17,18,.35); }
+.hero .btn { background: #fff; color: var(--ink); border-color: #fff; }
+.hero .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
 .btn.ghost.light { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
 .hero .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .scroll-hint { position: absolute; left: 50%; bottom: 28px; width: 22px; height: 36px; border: 1px solid rgba(17,17,18,.35); border-radius: 12px; }
