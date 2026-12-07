@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useLang } from '../lib/i18n';
 
 export default function Header() {
+  const { t, lang, setLang } = useLang();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const loc = useLocation();
@@ -13,15 +15,21 @@ export default function Header() {
   }, []);
   return (
     <header className={`site-header ${solid || loc.pathname !== '/' ? 'solid' : ''} ${open ? 'open' : ''}`}>
-      <Link to="/" className="logo" aria-label="Leeds Ceramic home">
+      <Link to="/" className="logo" aria-label="Leeds Ceramic">
         <span>Leeds</span><small>Ceramic</small>
       </Link>
-      <button className="burger" aria-label="Menu" onClick={() => setOpen(!open)}><i /><i /></button>
+      <div className="header-end">
+        <button className="lang-switch mobile-only" onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}>{lang === 'ar' ? 'EN' : 'ع'}</button>
+        <button className="burger" aria-label={t('menu')} onClick={() => setOpen(!open)}><i /><i /></button>
+      </div>
       <nav>
-        <NavLink to="/products">Collection</NavLink>
-        <NavLink to="/downloads">Downloads</NavLink>
-        <NavLink to="/about">About</NavLink>
-        <NavLink to="/contact" className="nav-cta">Contact</NavLink>
+        <NavLink to="/products">{t('nav_collection')}</NavLink>
+        <NavLink to="/downloads">{t('nav_downloads')}</NavLink>
+        <NavLink to="/about">{t('nav_about')}</NavLink>
+        <NavLink to="/contact" className="nav-cta">{t('nav_contact')}</NavLink>
+        <button className="lang-switch desktop-only" onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} aria-label="Language">
+          {lang === 'ar' ? 'English' : 'العربية'}
+        </button>
       </nav>
     </header>
   );

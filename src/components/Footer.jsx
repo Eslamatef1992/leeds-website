@@ -1,40 +1,43 @@
 import { Link } from 'react-router-dom';
 import { useSettings } from '../lib/settings';
+import { useLang } from '../lib/i18n';
 import Social from './Social';
+import { label } from '../lib/format';
 
 export default function Footer() {
   const s = useSettings();
+  const { t, pick } = useLang();
   return (
     <footer className="site-footer">
       <div className="footer-grid">
         <div>
           <div className="logo big"><span>Leeds</span><small>Ceramic</small></div>
-          <p className="muted">{s.hero_subtitle}</p>
+          <p className="muted">{pick(s, 'hero_subtitle')}</p>
           <Social settings={s} />
         </div>
         <div>
-          <h4>Explore</h4>
-          <Link to="/products">Collection</Link>
-          <Link to="/products?effect=TRAVERTINE">Travertine</Link>
-          <Link to="/products?effect=STONE">Stone</Link>
-          <Link to="/products?effect=WOOD">Wood</Link>
-          <Link to="/downloads">Downloads</Link>
+          <h4>{t('explore_f')}</h4>
+          <Link to="/products">{t('nav_collection')}</Link>
+          <Link to="/products?effect=TRAVERTINE">{label('TRAVERTINE')}</Link>
+          <Link to="/products?effect=STONE">{label('STONE')}</Link>
+          <Link to="/products?effect=WOOD">{label('WOOD')}</Link>
+          <Link to="/downloads">{t('nav_downloads')}</Link>
         </div>
         <div>
-          <h4>Contact</h4>
-          {s.contact_phone && <a href={`tel:${s.contact_phone}`}>{s.contact_phone}</a>}
+          <h4>{t('contact')}</h4>
+          {s.contact_phone && <a href={`tel:${s.contact_phone}`} dir="ltr">{s.contact_phone}</a>}
           {s.contact_email && <a href={`mailto:${s.contact_email}`}>{s.contact_email}</a>}
-          {s.contact_address && <p className="muted pre">{s.contact_address}</p>}
+          {pick(s, 'contact_address') && <p className="muted pre">{pick(s, 'contact_address')}</p>}
         </div>
         <div>
-          <h4>Visit</h4>
-          {s.opening_hours ? <p className="muted pre">{s.opening_hours}</p> : <p className="muted">Showroom visits by appointment.</p>}
-          <Link to="/contact">Book a visit →</Link>
+          <h4>{t('visit')}</h4>
+          {pick(s, 'opening_hours') ? <p className="muted pre">{pick(s, 'opening_hours')}</p> : <p className="muted">{t('by_appt')}</p>}
+          <Link to="/contact">{t('book_visit')} {t('arr')}</Link>
         </div>
       </div>
       <div className="copy">
-        <span>© {new Date().getFullYear()} Leeds Ceramic. All rights reserved.</span>
-        <a href="https://teknulugy.com" target="_blank" rel="noopener" className="powered">Powered by <b>Teknulugy</b></a>
+        <span>© {new Date().getFullYear()} Leeds Ceramic. {t('rights')}</span>
+        <a href="https://teknulugy.com" target="_blank" rel="noopener" className="powered">{t('powered')} <b>Teknulugy</b></a>
       </div>
       {s.contact_whatsapp && (
         <a className="whatsapp" href={`https://wa.me/${s.contact_whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noreferrer" aria-label="WhatsApp">

@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom';
 import { tileDataUrl } from '../lib/textures';
 import { fileUrl } from '../api';
 import { finishLabel, label, parseSize, sizeLabel } from '../lib/format';
+import { useLang } from '../lib/i18n';
 
 /** Product card with a CSS 3D tilt + light-glare that follows the pointer. */
 export default function TileCard({ p }) {
+  const { t } = useLang();
   const ref = useRef();
   const move = (e) => {
     const r = ref.current.getBoundingClientRect();
@@ -27,8 +29,8 @@ export default function TileCard({ p }) {
         <span className="tile-badge">{sizeLabel(p.size)}</span>
       </div>
       <div className="tile-info">
-        <h3>{label(p.model)} <em>{label(p.color)}</em></h3>
-        <p>{label(p.effect)} · {finishLabel(p.finish)} · Ref {p.code}</p>
+        <h3><span dir="ltr">{label(p.model)}</span> <em>{label(p.color)}</em></h3>
+        <p>{label(p.effect)} · {finishLabel(p.finish)} · {t('ref')} {p.code}</p>
       </div>
     </Link>
   );

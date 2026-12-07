@@ -1,32 +1,27 @@
 import { Link } from 'react-router-dom';
 import { useSettings } from '../lib/settings';
+import { useLang } from '../lib/i18n';
 import Reveal from '../components/Reveal';
-
-const VALUES = [
-  ['Curated selection', 'Every collection is chosen in person from leading European and regional factories.'],
-  ['Large formats', 'From 15×90 planks to 120×280 slabs for seamless floors, walls and facades.'],
-  ['Technical quality', 'Full-body porcelain with rated slip resistance, made for Kuwait’s climate.'],
-  ['Project support', 'Samples, quantities and technical advice for homes, architects and contractors.'],
-];
 
 export default function About() {
   const s = useSettings();
+  const { t, pick } = useLang();
   return (
     <div className="page">
       <header className="page-hero">
-        <p className="eyebrow">About us</p>
-        <h1>{s.about_title || 'About Leeds Ceramic'}</h1>
-        <p className="lead">{s.about_text}</p>
+        <p className="eyebrow">{t('about_us')}</p>
+        <h1>{pick(s, 'about_title') || t('about_title_default')}</h1>
+        <p className="lead">{pick(s, 'about_text')}</p>
       </header>
       <section className="section values">
-        {VALUES.map(([t, d], i) => (
-          <Reveal key={t} className="value" delay={i * 80}><span>0{i + 1}</span><h3>{t}</h3><p>{d}</p></Reveal>
+        {[1, 2, 3, 4].map((n, i) => (
+          <Reveal key={n} className="value" delay={i * 80}><span>0{n}</span><h3>{t(`v${n}`)}</h3><p>{t(`v${n}d`)}</p></Reveal>
         ))}
       </section>
       <section className="cta-band">
-        <h2>Visit our showroom</h2>
-        <p>See and touch every surface before you choose.</p>
-        <Link to="/contact" className="btn">Get in touch</Link>
+        <h2>{t('visit_title')}</h2>
+        <p>{t('visit_text')}</p>
+        <Link to="/contact" className="btn">{t('get_in_touch')}</Link>
       </section>
     </div>
   );

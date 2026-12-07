@@ -9,12 +9,17 @@ import Downloads from './pages/Downloads';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
+import { useLang } from './lib/i18n';
 
-const TITLES = { '/': 'Leeds Ceramic | Porcelain Tiles in Kuwait', '/products': 'Collection | Leeds Ceramic', '/downloads': 'Downloads | Leeds Ceramic', '/about': 'About | Leeds Ceramic', '/contact': 'Contact | Leeds Ceramic' };
+const TITLES = { '/': 'nav_home', '/products': 'nav_collection', '/downloads': 'nav_downloads', '/about': 'nav_about', '/contact': 'nav_contact' };
 
 export default function App() {
   const { pathname } = useLocation();
-  useEffect(() => { if (TITLES[pathname]) document.title = TITLES[pathname]; if (!pathname.startsWith('/products/')) window.scrollTo(0, 0); }, [pathname]);
+  const { t, lang } = useLang();
+  useEffect(() => { if (!pathname.startsWith('/products/')) window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => {
+    if (TITLES[pathname]) document.title = pathname === '/' ? (lang === 'ar' ? 'ليدز سيراميك | بلاط بورسلان في الكويت' : 'Leeds Ceramic | Porcelain Tiles in Kuwait') : `${t(TITLES[pathname])} | Leeds Ceramic`;
+  }, [pathname, lang]);
   return (
     <>
       <Header />
