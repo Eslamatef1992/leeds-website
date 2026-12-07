@@ -351,3 +351,4 @@ h1 em, h3 em { font-style: italic; color: var(--accent); }
 .pack-table tr:last-child th, .pack-table tr:last-child td { border-bottom: 0; }
 .pack-table td { width: 45%; }
 [dir=rtl] .pack-table td { text-align: right; }
+.map-actions { display: flex; justify-content: center; padding: 22px var(--pad) 50px; }

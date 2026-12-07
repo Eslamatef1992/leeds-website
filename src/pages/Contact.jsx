@@ -8,6 +8,10 @@ export default function Contact() {
   const { t, pick } = useLang();
   // Texts set by the super admin, with the built-in wording as fallback
   const txt = (key, fallback) => pick(s, key) || t(fallback);
+  // Map: the API turns any Google Maps link into an embed URL; older settings may hold an embed URL directly
+  const isEmbed = (u) => /^https:\/\/(www\.)?google\.[a-z.]+\/maps(\/embed|\?.*output=embed)/.test(u || '');
+  const mapSrc = isEmbed(s.map_embed) ? s.map_embed : isEmbed(s.map_embed_url) ? s.map_embed_url : '';
+  const dirLink = /^https:\/\//.test(s.map_directions || '') ? s.map_directions : '';
   return (
     <div className="page">
       <header className="page-hero small">
@@ -26,8 +30,9 @@ export default function Contact() {
         </div>
         <div className="contact-form"><EnquiryForm /></div>
       </div>
-      {s.map_embed_url && /^https:\/\/(www\.)?google\.com\/maps\/embed/.test(s.map_embed_url) && (
-        <iframe className="map" title="Map" src={s.map_embed_url} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+      {mapSrc && <iframe className="map" title="Map" src={mapSrc} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />}
+      {dirLink && (
+        <div className="map-actions"><a className="btn" href={dirLink} target="_blank" rel="noopener noreferrer">{t('directions')}</a></div>
       )}
     </div>
   );
