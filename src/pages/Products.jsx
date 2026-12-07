@@ -61,7 +61,7 @@ export default function Products() {
         <div className="filter-row">
           <FilterBar filters={filters} selected={selected} onToggle={toggle} onClearGroup={clearGroup} />
           <select className="sort" value={params.get('sort') || ''} aria-label={t('sort')} onChange={(e) => update((p) => (e.target.value ? p.set('sort', e.target.value) : p.delete('sort')))}>
-            <option value="">{t('recommended')}</option><option value="newest">{t('newest')}</option><option value="model">{t('name_az')}</option>
+            <option value="">{t('name_az')}</option><option value="model_desc">{t('name_za')}</option><option value="newest">{t('newest')}</option>
           </select>
         </div>
         <div className="results-bar">
