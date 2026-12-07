@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../api';
+import { api, fileUrl } from '../api';
 import { useSettings } from '../lib/settings';
 import { useLang } from '../lib/i18n';
 import { label } from '../lib/format';
@@ -30,12 +30,16 @@ export default function Home() {
     api('/products/filters').then((f) => setCounts(Object.fromEntries((f.effect || []).map((e) => [e.value, e.count])))).catch(() => {});
   }, []);
 
+  // Banner chosen by the super admin: default black 3D, an image or a video
+  const heroMode = s.hero_mode === 'image' && s.hero_image ? 'image' : s.hero_mode === 'video' && s.hero_video ? 'video' : 'default';
   return (
     <>
-      <section className="hero">
-        <div className="hero-canvas">
-          <Suspense fallback={null}><Hero3D products={featured.slice(0, 5)} rtl={isAr} /></Suspense>
-        </div>
+      <section className={`hero hero-${heroMode}`}>
+        {heroMode === 'default' ? (
+          <div className="hero-canvas">
+            <Suspense fallback={null}><Hero3D products={featured.slice(0, 5)} rtl={isAr} /></Suspense>
+          </div>
+        ) : <HeroMedia s={s} mode={heroMode} />}
         <div className="hero-copy">
           <h1>{pick(s, 'hero_title') || t('hero_title')}</h1>
           <p className="lead">{pick(s, 'hero_subtitle') || t('hero_sub')}</p>
@@ -116,5 +120,27 @@ export default function Home() {
         </Reveal>
       </section>
     </>
+  );
+}
+
+/** Image or video banner background with a dark overlay so the text stays readable. */
+function HeroMedia({ s, mode }) {
+  const overlay = Math.min(80, Math.max(0, Number(s.hero_overlay ?? 40))) / 100;
+  const poster = s.hero_poster ? fileUrl(s.hero_poster) : '';
+  // Phones in data-saver mode and visitors who prefer reduced motion get the still cover instead of the video
+  const still = typeof window !== 'undefined' && (navigator.connection?.saveData || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  return (
+    <div className="hero-media" aria-hidden="true">
+      {mode === 'image' && (
+        <picture>
+          {s.hero_image_mobile && <source media="(max-width: 700px)" srcSet={fileUrl(s.hero_image_mobile)} />}
+          <img src={fileUrl(s.hero_image)} alt="" fetchpriority="high" />
+        </picture>
+      )}
+      {mode === 'video' && (still && poster
+        ? <img src={poster} alt="" />
+        : <video src={fileUrl(s.hero_video)} poster={poster || undefined} autoPlay muted loop playsInline preload="auto" />)}
+      <div className="hero-shade" style={{ '--o1': (overlay + 0.15).toFixed(2), '--o2': (overlay * 0.5).toFixed(2) }} />
+    </div>
   );
 }

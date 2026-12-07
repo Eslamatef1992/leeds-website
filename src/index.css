@@ -352,3 +352,10 @@ h1 em, h3 em { font-style: italic; color: var(--accent); }
 .pack-table td { width: 45%; }
 [dir=rtl] .pack-table td { text-align: right; }
 .map-actions { display: flex; justify-content: center; padding: 22px var(--pad) 50px; }
+
+/* Image / video home banner */
+.hero-media { position: absolute; inset: 0; }
+.hero-media img, .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,var(--o1)), rgba(0,0,0,var(--o2)) 70%), linear-gradient(0deg, rgba(0,0,0,.35), transparent 40%); }
+[dir=rtl] .hero-shade { background: linear-gradient(270deg, rgba(0,0,0,var(--o1)), rgba(0,0,0,var(--o2)) 70%), linear-gradient(0deg, rgba(0,0,0,.35), transparent 40%); }
+.hero-image .hero-copy, .hero-video .hero-copy { z-index: 1; }
