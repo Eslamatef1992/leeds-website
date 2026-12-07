@@ -1,5 +1,6 @@
 import { useSettings } from '../lib/settings';
 import EnquiryForm from '../components/EnquiryForm';
+import Social from '../components/Social';
 
 export default function Contact() {
   const s = useSettings();
@@ -17,6 +18,7 @@ export default function Contact() {
           {s.contact_email && <div><h4>Email</h4><a href={`mailto:${s.contact_email}`}>{s.contact_email}</a></div>}
           {s.contact_address && <div><h4>Showroom</h4><p className="pre">{s.contact_address}</p></div>}
           {s.opening_hours && <div><h4>Opening hours</h4><p className="pre">{s.opening_hours}</p></div>}
+          <Social settings={s} />
         </div>
         <div className="contact-form"><EnquiryForm /></div>
       </div>

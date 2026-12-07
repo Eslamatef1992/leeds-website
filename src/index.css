@@ -220,7 +220,14 @@ h1 em, h3 em { font-style: italic; color: var(--accent); }
 .footer-grid > div { display: flex; flex-direction: column; gap: 8px; }
 .footer-grid a { color: rgba(255,255,255,.75); } .footer-grid a:hover { color: #fff; }
 .site-footer .muted { color: rgba(255,255,255,.5); max-width: 360px; }
-.copy { margin: 60px 0 0; font-size: 12px; color: rgba(255,255,255,.4); border-top: 1px solid rgba(255,255,255,.1); padding-top: 24px; }
+.copy { margin: 60px 0 0; font-size: 12px; color: rgba(255,255,255,.4); border-top: 1px solid rgba(255,255,255,.1); padding-top: 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.powered { color: rgba(255,255,255,.55); letter-spacing: .04em; transition: color .2s; }
+.powered b { font-weight: 600; color: rgba(255,255,255,.85); }
+.powered:hover, .powered:hover b { color: var(--accent); }
+.social { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.social a { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); display: grid; place-items: center; color: rgba(255,255,255,.8); transition: .25s; }
+.social a:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-3px); }
+.contact-info .social a { border-color: var(--line); color: var(--ink); }
 .whatsapp { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff !important; display: grid; place-items: center; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
 
 @media (max-width: 1100px) {
