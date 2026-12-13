@@ -20,6 +20,10 @@ const EFFECTS = [
 export default function Home() {
   const s = useSettings();
   const { t, pick, isAr } = useLang();
+  // Every home text can be overridden by the super admin (settings home_<key> / home_<key>_ar)
+  const tx = (k) => pick(s, `home_${k}`) || t(k);
+  // Home images set by the super admin; generated surfaces until then
+  const img = (k, fallback) => (s[k] ? fileUrl(s[k]) : fallback);
   const [featured, setFeatured] = useState([]);
   const [total, setTotal] = useState(null);
   const [counts, setCounts] = useState({});
@@ -37,7 +41,7 @@ export default function Home() {
         {heroMode === 'default' ? (
           <div className="hero-flat" aria-hidden="true">
             {heroTiles(featured).map((p, i) => (
-              <span key={p.code + i} className="hero-flat-tile" style={{ backgroundImage: `url(${p.cover_image ? fileUrl(p.cover_image) : tileDataUrl(p, 500)})` }} />
+              <span key={p.code + i} className="hero-flat-tile" style={{ backgroundImage: `url(${img(`home_hero_img_${i + 1}`, p.cover_image ? fileUrl(p.cover_image) : tileDataUrl(p, 500))})` }} />
             ))}
           </div>
         ) : <HeroMedia s={s} mode={heroMode} />}
@@ -45,24 +49,24 @@ export default function Home() {
           <h1>{pick(s, 'hero_title') || t('hero_title')}</h1>
           <p className="lead">{pick(s, 'hero_subtitle') || t('hero_sub')}</p>
           <div className="hero-actions">
-            <Link to="/products" className="btn">{t('explore')}</Link>
-            <Link to="/contact" className="btn ghost">{t('visit_showroom')}</Link>
+            <Link to="/products" className="btn">{tx('explore')}</Link>
+            <Link to="/contact" className="btn ghost">{tx('visit_showroom')}</Link>
           </div>
         </div>
       </section>
 
       <section className="section">
         <Reveal className="section-head">
-          <p className="eyebrow">{t('by_effect')}</p>
-          <h2>{t('find_surface')}</h2>
+          <p className="eyebrow">{tx('by_effect')}</p>
+          <h2>{tx('find_surface')}</h2>
         </Reveal>
         <div className="effects">
           {EFFECTS.map((e, i) => (
             <Reveal key={e.effect} delay={i * 80}>
               <Link to={`/products?effect=${encodeURIComponent(e.effect)}`} className="effect-card">
-                <div className="effect-img" style={{ backgroundImage: `url(${tileDataUrl({ code: `fx-${e.effect}`, ...e, size: '60X120' }, 520)})` }} />
+                <div className="effect-img" style={{ backgroundImage: `url(${img(`home_fx_img_${i + 1}`, tileDataUrl({ code: `fx-${e.effect}`, ...e, size: '60X120' }, 520))})` }} />
                 {counts[e.effect] != null && <span className="effect-count">{counts[e.effect]}</span>}
-                <div className="effect-copy"><h3>{label(e.effect)}</h3><p>{t(e.text)}</p><span>{t('view')} {t('arr')}</span></div>
+                <div className="effect-copy"><h3>{label(e.effect)}</h3><p>{tx(e.text)}</p><span>{tx('view')} {t('arr')}</span></div>
               </Link>
             </Reveal>
           ))}
@@ -71,8 +75,8 @@ export default function Home() {
 
       <section className="section featured">
         <Reveal className="section-head row">
-          <div><p className="eyebrow">{t('selected')}</p><h2>{t('featured')}</h2></div>
-          <Link to="/products" className="link-arrow">{t('view_all')} {total ? `${total} ${t('tiles')}` : ''} {t('arr')}</Link>
+          <div><p className="eyebrow">{tx('selected')}</p><h2>{tx('featured')}</h2></div>
+          <Link to="/products" className="link-arrow">{tx('view_all')} {total ? `${total} ${tx('tiles')}` : ''} {t('arr')}</Link>
         </Reveal>
         <div className="grid">
           {featured.map((p, i) => <Reveal key={p.id} delay={(i % 3) * 70}><TileCard p={p} /></Reveal>)}
@@ -81,8 +85,8 @@ export default function Home() {
 
       <section className="formats">
         <Reveal className="formats-inner">
-          <p className="eyebrow">{t('formats_eyebrow')}</p>
-          <h2>{t('formats_title')}</h2>
+          <p className="eyebrow">{tx('formats_eyebrow')}</p>
+          <h2>{tx('formats_title')}</h2>
           <div className="format-row" dir="ltr">
             {[['15×90', 15, 90], ['20×120', 20, 120], ['60×60', 60, 60], ['60×120', 60, 120], ['120×120', 120, 120], ['120×280', 120, 280]].map(([txt, w, h]) => (
               <Link key={txt} to={`/products?size=${txt.replace('×', 'X')}`} className="format">
@@ -96,15 +100,15 @@ export default function Home() {
       <section className="section split">
         <Reveal className="split-copy">
           <p className="eyebrow">{pick(s, 'about_title') || t('about_title_default')}</p>
-          <h2>{t('about_headline')}</h2>
+          <h2>{tx('about_headline')}</h2>
           <p>{pick(s, 'about_text')}</p>
-          <Link to="/about" className="link-arrow">{t('our_story')} {t('arr')}</Link>
+          <Link to="/about" className="link-arrow">{tx('our_story')} {t('arr')}</Link>
         </Reveal>
         <Reveal className="split-media" delay={120}>
           <div className="stack3d" dir="ltr">
             {['TRAVERTINE|MIEL', 'STONE|WHITE', 'WOOD|NOGAL'].map((k, i) => {
               const [effect, color] = k.split('|');
-              return <div key={k} className={`slab s${i}`} style={{ backgroundImage: `url(${tileDataUrl({ code: `ab${i}`, effect, color, size: '60X120' }, 420)})` }} />;
+              return <div key={k} className={`slab s${i}`} style={{ backgroundImage: `url(${img(`home_about_img_${i + 1}`, tileDataUrl({ code: `ab${i}`, effect, color, size: '60X120' }, 420))})` }} />;
             })}
           </div>
         </Reveal>
@@ -112,11 +116,11 @@ export default function Home() {
 
       <section className="cta-band">
         <Reveal>
-          <h2>{t('cta_title')}</h2>
-          <p>{t('cta_text')}</p>
+          <h2>{tx('cta_title')}</h2>
+          <p>{tx('cta_text')}</p>
           <div className="hero-actions center">
-            <Link to="/downloads" className="btn">{t('go_downloads')}</Link>
-            <Link to="/contact" className="btn ghost light">{t('ask_quote')}</Link>
+            <Link to="/downloads" className="btn">{tx('go_downloads')}</Link>
+            <Link to="/contact" className="btn ghost light">{tx('ask_quote')}</Link>
           </div>
         </Reveal>
       </section>
